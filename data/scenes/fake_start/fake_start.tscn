@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bg4oksj37p5ed"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0otor"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_e1bef"]
+sky_material = SubResource("ProceduralSkyMaterial_0otor")
+
+[sub_resource type="Environment" id="Environment_3c6c1"]
+background_mode = 2
+sky = SubResource("Sky_e1bef")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0otor"]
+size = Vector3(1, 2, 1)
+
+[node name="FakeStart" type="Node3D" unique_id=1270362942]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=834943349]
+environment = SubResource("Environment_3c6c1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1704142214]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=161468495]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1788972521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+size = Vector3(16, 0.5, 16)
+
+[node name="PlayerController" type="PlayerController" parent="." unique_id=2102656505]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerController" unique_id=1738947906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_0otor")
+
+[node name="Camera3D" type="Camera3D" parent="PlayerController" unique_id=415514558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)

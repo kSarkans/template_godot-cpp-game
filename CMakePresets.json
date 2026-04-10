@@ -1,0 +1,48 @@
+{
+    "version": 10,
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "binaryDir": "${sourceDir}/.cmake/build/${presetName}",
+            "installDir": "${sourceDir}/.cmake/install/${presetName}",
+            "generator": "Ninja",
+            "cacheVariables": {
+                "GODOTCPP_USE_HOT_RELOAD": true
+            }
+        },
+        {
+            "name": "debug",
+            "displayName": "Debug",
+            "inherits": [
+                "base"
+            ],
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "GODOTCPP_TARGET": "template_debug"
+            }
+        },
+        {
+            "name": "release",
+            "displayName": "Release",
+            "inherits": [
+                "base"
+            ],
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "GODOTCPP_TARGET": "template_release"
+            }
+        },
+        {
+            "name": "editor",
+            "displayName": "Editor",
+            "inherits": [
+                "base"
+            ],
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "GODOTCPP_TARGET": "editor"
+            }
+        }
+    ]
+}

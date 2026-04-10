@@ -1,0 +1,23 @@
+set(GDX_FOLDER_GAME "Game" CACHE STRING "IDE folder for your game logic targets")
+set(GDX_FOLDER_TOOLS "Tools" CACHE STRING "IDE folder for your editor targets")
+set(GDX_FOLDER_VENDOR "Dependencies" CACHE STRING "IDE folder for dependencies")
+set(GDX_DISABLE_LIBRARY_PREFIX ON CACHE BOOL "Disable lib- prefix in .so files")
+
+if(GDX_DISABLE_LIBRARY_PREFIX)
+    set(CMAKE_SHARED_LIBRARY_PREFIX "")
+endif()
+
+function(target_folder TARGET_NAME FOLDER_NAME)
+    if(NOT TARGET ${TARGET_NAME})
+        message(WARNING "Can't set folder for target '${TARGET_NAME}'. Target not found.")
+        return()
+    endif()
+    set_target_properties(${TARGET_NAME} PROPERTIES FOLDER ${FOLDER_NAME})
+endfunction()
+
+function(add_gdx_library TARGET_NAME)
+    add_library(${TARGET_NAME} SHARED)
+    target_link_libraries(${TARGET_NAME} PRIVATE godot::cpp)
+    string(TOUPPER ${TARGET_NAME} TARGET_NAME_UPPER)
+    target_compile_definitions(${TARGET_NAME} PRIVATE ${TARGET_NAME_UPPER}_EXPORTS)
+endfunction()
